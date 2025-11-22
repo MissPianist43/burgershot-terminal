@@ -1,0 +1,170 @@
+:root{
+  --bg:#111217;
+  --panel:#1e1f23;
+  --muted: rgba(255,255,255,0.12);
+  --muted-2: rgba(255,255,255,0.22);
+  --accent:#ffcc00;
+  --radius:10px;
+}
+
+/* Reset & body */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Helvetica,Arial,sans-serif;background:var(--bg);color:#eef0f2}
+a{color:inherit;text-decoration:none}
+h1,h2{margin:0 0 12px 0}
+
+/* Side nav */
+.side-nav{
+  position:fixed;left:0;top:0;bottom:0;width:110px;
+  background:#0f0f12;border-right:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;align-items:center;padding:10px;z-index:1200;
+}
+.side-nav.expanded{width:220px;padding-left:12px}
+.nav-toggle{background:transparent;color:inherit;border:0;font-size:20px;margin-bottom:8px;cursor:pointer}
+.nav-links{display:flex;flex-direction:column;gap:8px;width:100%}
+.nav-link{display:block;padding:8px 10px;border-radius:8px;color:#cfd2d6}
+.side-nav.expanded .nav-link{padding-left:16px}
+.nav-link.active{background:rgba(255,255,255,0.03);color:white}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 110px;   /* matches your nav width */
+    right: 0;
+    height: 120px; /* gives room for the logo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    z-index: 1000;
+    background: var(--bg); /* prevents overlap transparency */
+}
+.side-nav.expanded + .header{left:220px}
+.logo {
+    position: fixed;
+    top: 10px;
+    right: 20px;
+    width: 350px;  /* your chosen size */
+    height: auto;
+    z-index: 1500;
+}
+
+.title{font-size:70px;color:#fff;letter-spacing:0.6px}
+
+/* main layout */
+.main {
+    display: flex;
+    justify-content: center;   /* centers the entire layout */
+    gap: 40px;
+    padding-top: 200px;
+    padding-bottom: 40px;
+}
+
+/* left column menu */
+.left-column {
+    width: 100%;
+    max-width: 2000px;
+}
+
+/* BIGGER Section Titles */
+.menu-section h2 {
+    font-size: 48px;        /* increased from 32px → much bigger */
+    font-weight: 800;       /* stronger */
+    margin: 60px 0 30px 0;  /* more spacing around titles */
+    text-align: center;
+    color: #ffffff;
+    letter-spacing: 1.5px;  /* more premium spacing */
+}
+
+
+.grid {
+    justify-items: center; /* centers buttons inside grid */
+}
+
+/* grid of tiles - fixed small tiles, 3 per row centered */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(6, 140px); /* fixed tile width to keep them small */
+  justify-content: center;                  /* center the whole grid */
+  gap:56px;
+  margin-bottom:18px;
+}
+@media (max-width:980px){
+  .grid{grid-template-columns: repeat(2, 140px)}
+  .main{flex-direction:column;padding-top:120px}
+  .checkout{width:100%}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns: repeat(1, 260px)}
+}
+
+/* tile */
+/* BIGGER Menu Items */
+.menu-item{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border:1px solid rgba(255,255,255,0.04);
+  padding:32px;                 /* increased padding */
+  border-radius:var(--radius);
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:230px;                /* increased from 180px */
+  text-align:center;
+  color:#fff;
+  gap:18px;                    /* more space inside */
+  transition:transform .12s ease, background .12s ease, box-shadow .12s ease;
+  width:160px;                 /* increased from 110px */
+  box-sizing:border-box;
+  font-size: 16px;              /* increased font size */
+}
+
+.item-img{
+  width:110px;                 /* increased from 64px */
+  height:110px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+
+/* right column checkout */
+.right-column {
+    width: 500px;
+    min-width: 260px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,0.03);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+} 
+.order-list{list-style:none;padding:0;margin:0 0 12px 0;max-height:360px;overflow:auto}
+.order-list li{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.02);margin-bottom:8px;display:flex;justify-content:space-between;font-size:14px}
+
+/* totals & buttons */
+.totals .row{display:flex;justify-content:space-between;padding:6px 0;color:#e6e6e6}
+.checkout-btn{width:100%;padding:12px;border-radius:10px;border:0;background:rgba(255,255,255,0.06);color:white;cursor:pointer;margin-top:8px;font-weight:600}
+.checkout-btn.primary{background:linear-gradient(90deg,#ffbe00,#ff9b00);color:#111}
+.checkout-btn:hover{filter:brightness(.95)}
+
+/* stats block */
+.stats-block{margin-top:14px;color:#cfd2d6;display:flex;flex-direction:column;gap:6px}
+
+/* misc */
+hr{border:0;border-top:1px solid rgba(255,255,255,0.04);margin:12px 0}
+
+
+/* Graph container to control chart size */
+.chart-container {
+    width: 700px;       /* adjust smaller/larger if needed */
+    max-width: 90%;     /* keep responsive */
+    margin: 0 auto 40px auto;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 350px !important; /* decrease this to shrink more */
+}
+

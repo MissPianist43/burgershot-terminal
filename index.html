@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Burger Shot Terminal</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LEFT COLLAPSIBLE NAV -->
+  <nav id="sideNav" class="side-nav">
+    <button id="navToggle" class="nav-toggle">☰</button>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">POS</a>
+      <a href="stats.html" class="nav-link">Business Stats</a>
+    </div>
+  </nav>
+
+  <!-- TOP HEADER -->
+  <header class="header">
+    <h1 class="title">Burger Shot Order Terminal</h1>
+    <img src="images/logo.png" alt="Burger Shot Logo" class="logo" />
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <section class="left-column">
+      <div class="menu-section">
+        <h2>Meals</h2>
+        <div id="meals" class="grid"></div>
+
+        <h2>Entrées</h2>
+        <div id="entrees" class="grid"></div>
+
+        <h2>Drinks</h2>
+        <div id="drinks" class="grid"></div>
+
+        <h2>Shakes</h2>
+        <div id="shakes" class="grid"></div>
+
+        <h2>Ice Cream</h2>
+        <div id="icecream" class="grid"></div>
+      </div>
+    </section>
+
+    <aside class="right-column checkout">
+      <h2>Order</h2>
+      <ul id="order-list" class="order-list"></ul>
+
+      <div class="totals">
+        <div class="row"><span>Subtotal</span><span>$<span id="total">0.00</span></span></div>
+      </div>
+
+      <button id="complete" class="checkout-btn primary">Complete Order</button>
+      <button id="clear" class="checkout-btn">Clear Order</button>
+
+      <hr />
+
+      <div class="stats-block">
+        
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
